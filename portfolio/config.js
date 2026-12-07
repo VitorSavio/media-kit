@@ -69,6 +69,11 @@ window.SITE = {
 "https://www.instagram.com/reel/DMTdWUxPZJ2/",
 "https://www.instagram.com/reel/DLSZ-7cMmk3/",
 "https://www.instagram.com/reel/DLqcWNTur8G/",
+"https://www.instagram.com/p/DfCmsEfRidp/",
+"https://www.instagram.com/p/Dfmkpo-PtfQ/",
+"https://www.instagram.com/p/Dd9T0HfxrMD/",
+"https://www.instagram.com/p/DdW6lq4RAw8/",
+"https://www.instagram.com/reel/DcmPNB6PVh5/",
     // "https://www.instagram.com/reel/XXXXXXXX/",
   ],
 
