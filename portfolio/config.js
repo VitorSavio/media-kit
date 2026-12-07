@@ -55,6 +55,20 @@ window.SITE = {
   segmentos: ["Moda e vestuário masculino", "Cuidados pessoais e bem-estar", "Acessórios e tecnologia pessoal", "Cultura urbana e lojas conceito"],
   naoFaco: "Meu compromisso é com a verdade. Por isso, não realizo parcerias com marcas de apostas, jogos de azar ou produtos sem identidade e propósito claros.",
 
-  // Fixe vídeos no topo colando o link do post (opcional)
-  destaques: []
+  // ESCOLHA OS VÍDEOS (cole os links copiados no Instagram, entre aspas e separados por vírgula)
+
+  // Mostrar SÓ estes vídeos. Deixe vazio [] para mostrar todos.
+  mostrarSomente: [
+    // "https://www.instagram.com/reel/XXXXXXXX/",
+  ],
+
+  // Esconder estes vídeos (quando mostrarSomente estiver vazio)
+  esconder: [
+    // "https://www.instagram.com/reel/YYYYYYYY/",
+  ],
+
+  // Colocar estes no topo, com a etiqueta "Destaque"
+  destaques: [
+    // "https://www.instagram.com/reel/ZZZZZZZZ/",
+  ]
 };

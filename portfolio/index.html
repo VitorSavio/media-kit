@@ -334,8 +334,12 @@ const PAL = ['#d50f3a', '#ea9049', '#55331c', '#f4cf6a', '#1d1d1d', '#0d3b66'];
 const DEMO = ['Rotina de manhã que mudou meu dia', 'Moda como expressão pessoal', 'O que eu deixei para trás em 2026', '3 hábitos de autocuidado', 'Look para o fim de semana', 'Conversa sincera sobre propósito', 'Cuidados pessoais sem complicar', 'Estilo urbano com peças básicas']
   .map((cap, i) => ({ id: 'd' + i, caption: cap, demo: true, c: PAL[i % PAL.length], like_count: [820, 410, 1300, 260, 540, 690, 330, 470][i], comments_count: 20 + i * 3, timestamp: new Date(Date.now() - i * 7 * 864e5).toISOString(), permalink: 'https://www.instagram.com/viitorsavio/' }));
 let S = { media: [], filter: 'all', shown: 12, demo: false, loaded: false };
-const pinned = (C.destaques || []).map(u => u.replace(/\/$/, ''));
-const isPin = m => pinned.includes((m.permalink || '').replace(/\/$/, ''));
+// Compara posts pelo código do link (funciona com /reel/, /p/ e links com ?igsh=...)
+const code = u => (String(u || '').match(/\/(?:reel|reels|p|tv)\/([^/?#]+)/) || [])[1] || '';
+const codes = arr => (arr || []).map(code).filter(Boolean);
+const pinned = codes(C.destaques), only = codes(C.mostrarSomente), hidden = codes(C.esconder);
+const isPin = m => pinned.includes(code(m.permalink));
+const pick = arr => arr.filter(m => !hidden.includes(code(m.permalink)) && (!only.length || only.includes(code(m.permalink))));
 const thumb = m => m.demo ? `<span style="position:absolute;inset:0;background:linear-gradient(170deg,${m.c} 40%,#000c)"></span>` : `<img src="${esc(m.thumbnail_url || m.media_url)}" alt="" loading="lazy">`;
 const title = m => esc((m.caption || '').split('\n')[0].slice(0, 70));
 
@@ -395,7 +399,7 @@ addEventListener('scroll', onScroll, { passive: true }); onScroll();
   try {
     const r = await fetch('/api/instagram'); if (!r.ok) throw 0;
     const d = await r.json();
-    S.media = (d.media || []).filter(m => m.media_type === 'VIDEO' || m.media_product_type === 'REELS');
+    S.media = pick((d.media || []).filter(m => m.media_type === 'VIDEO' || m.media_product_type === 'REELS'));
     const all = d.media || [], p = d.profile || {};
     if (p.followers_count && all.length) {
       const avg = all.reduce((s, x) => s + (x.like_count || 0) + (x.comments_count || 0), 0) / all.length;
