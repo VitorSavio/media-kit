@@ -10,6 +10,8 @@ export default async function handler(req, res) {
 
   const token = await getToken();
   if (!token) return res.status(500).json({ error: 'Sem token para renovar.' });
+  // Token do login unificado (EAA...) não expira: nada a renovar
+  if (!token.startsWith('IG')) return res.status(200).json({ ok: true, aviso: 'Token do login unificado não expira. Nada a renovar.' });
 
   const r = await fetch(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${token}`);
   const body = await r.json();
