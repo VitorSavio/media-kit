@@ -246,7 +246,8 @@ blockquote{margin:0;background:var(--brn);border-radius:22px;padding:24px 28px;f
 .ct::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000b,#0000 70%)}
 .ct .in{position:relative;z-index:1;padding:clamp(40px,7vw,96px) max(5vw,20px);max-width:720px}
 .ct h2{text-transform:none;font-size:clamp(36px,5.4vw,68px);margin-bottom:26px}
-.ct .mail{font-size:clamp(20px,2.6vw,28px);font-weight:600;overflow-wrap:anywhere;display:block;margin-bottom:20px}
+.ct .mail{font-size:clamp(20px,2.6vw,28px);font-weight:600;overflow-wrap:anywhere;display:block;margin-bottom:6px}
+.ct .acts{margin-top:18px}
 .ct .acts{display:flex;gap:12px;flex-wrap:wrap}
 footer{background:var(--blk);color:#9a9a9a;font-size:14px;padding:24px max(5vw,20px)}
 </style>
@@ -254,7 +255,8 @@ footer{background:var(--blk);color:#9a9a9a;font-size:14px;padding:24px max(5vw,2
   <img src="img/contato.webp" alt="Vitor de óculos escuros no meio da mata com o mar ao fundo" loading="lazy">
   <div class="in"><h2><span class="l" style="font-weight:300">Vamos construir</span> <b>um legado juntos?</b></h2>
     <span class="mail" id="mail"></span>
-    <div class="acts"><button class="btn solid" id="copyMail">Copiar email</button><a class="btn" id="igLink" href="https://www.instagram.com/viitorsavio/" target="_blank" rel="noopener">@viitorsavio</a><a class="btn" id="pdfBtn" href="media-kit.pdf" target="_blank" rel="noopener">Media kit em PDF</a></div>
+    <span class="mail" id="tel" hidden></span>
+    <div class="acts"><button class="btn solid" id="copyMail">Copiar email</button><a class="btn" id="waBtn" target="_blank" rel="noopener" hidden>Chamar no WhatsApp</a><a class="btn" id="igLink" href="https://www.instagram.com/viitorsavio/" target="_blank" rel="noopener">@viitorsavio</a><a class="btn" id="pdfBtn" href="media-kit.pdf" target="_blank" rel="noopener">Media kit em PDF</a></div>
     <p id="copied" role="status" style="margin-top:12px;font-size:15px"></p></div>
 </section>
 <footer id="foot">© 2026 Vitor Savio</footer>
@@ -309,6 +311,11 @@ $('#fm').innerHTML = (C.formatos || []).map((f, i) => `<div>${[I.reel, I.feed, I
 $('#seg').innerHTML = (C.segmentos || []).map(s => `<div style="background:#fff;padding:14px 18px;margin-bottom:8px;text-transform:uppercase">${esc(s)}</div>`).join('');
 $('#no').textContent = C.naoFaco || '';
 $('#mail').textContent = C.email || '';
+if (C.telefone) {
+  const digits = String(C.telefone).replace(/\D/g, '');
+  $('#tel').textContent = C.telefone; $('#tel').hidden = false;
+  $('#waBtn').href = 'https://wa.me/' + (digits.length <= 11 ? '55' + digits : digits); $('#waBtn').hidden = false;
+}
 $('#pdfBtn').hidden = !C.pdf; if (C.pdf) $('#pdfBtn').href = C.pdf;
 
 function renderNumbers(live) {
