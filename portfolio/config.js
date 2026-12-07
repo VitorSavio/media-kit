@@ -58,17 +58,17 @@ window.SITE = {
   // ESCOLHA OS VÍDEOS (cole os links copiados no Instagram, entre aspas e separados por vírgula)
 
   // Mostrar SÓ estes vídeos. Deixe vazio [] para mostrar todos.
-  mostrarSomente: [https://www.instagram.com/reel/DgiYaXcPDXE/
-https://www.instagram.com/reel/DgbACzEvbu6/
-https://www.instagram.com/reel/DgP_EXvv6IU/
-https://www.instagram.com/reel/DgJQV_oPMS5/
-https://www.instagram.com/reel/Deudw-8vwuq/
-https://www.instagram.com/reel/DawcSIhRgcp/
-https://www.instagram.com/reel/DUoYDfMEWDt/
-https://www.instagram.com/reel/DT3IMnYEZMc/
-https://www.instagram.com/reel/DMTdWUxPZJ2/
-https://www.instagram.com/reel/DLSZ-7cMmk3/
-https://www.instagram.com/reel/DLqcWNTur8G/
+  mostrarSomente: [https://www.instagram.com/reel/DgiYaXcPDXE/,
+https://www.instagram.com/reel/DgbACzEvbu6/,
+https://www.instagram.com/reel/DgP_EXvv6IU/,
+https://www.instagram.com/reel/DgJQV_oPMS5/,
+https://www.instagram.com/reel/Deudw-8vwuq/,
+https://www.instagram.com/reel/DawcSIhRgcp/,
+https://www.instagram.com/reel/DUoYDfMEWDt/,
+https://www.instagram.com/reel/DT3IMnYEZMc/,
+https://www.instagram.com/reel/DMTdWUxPZJ2/,
+https://www.instagram.com/reel/DLSZ-7cMmk3/,
+https://www.instagram.com/reel/DLqcWNTur8G/,
     // "https://www.instagram.com/reel/XXXXXXXX/",
   ],
 
