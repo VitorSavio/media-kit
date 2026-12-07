@@ -1,0 +1,6 @@
+{
+  "name": "portfolio-instagram",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" }
+}
