@@ -7,6 +7,7 @@ window.SITE = {
   nome: "Vitor Savio",
   usuario: "viitorsavio",
   email: "viitorsavio@gmail.com",
+  telefone: "(19) 99696-5380",
   pdf: "media-kit.pdf",
 
   sobre: [
