@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vitor Savio · Media Kit</title>
+<meta name="description" content="Media kit de Vitor Savio (@viitorsavio): autoconhecimento, autocuidado, lifestyle e moda masculina. 531 mil visualizações em 90 dias.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vitor Savio · Media Kit 2026">
+<meta property="og:description" content="Autoconhecimento, autocuidado, lifestyle e moda masculina. Veja meus números, vídeos e formatos de parceria.">
+<meta property="og:url" content="https://www.viitorsavio.com.br/">
+<meta property="og:image" content="https://www.viitorsavio.com.br/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d50f3a'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='28' fill='white' text-anchor='middle'%3EVS%3C/text%3E%3C/svg%3E">
 <meta name="claude:search" content="Media kit em forma de site de um criador de conteúdo do Instagram. Mostra quem ele é, pilares de conteúdo, vídeos puxados ao vivo do Instagram, público, números, formatos de parceria e contato. Faixas coloridas em vermelho, amarelo, laranja, marrom e preto alternadas com fotos grandes, como as páginas de um media kit.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,13 +77,16 @@ a{color:inherit}
 .hero h1 small{display:block;font-size:18px;font-weight:400;text-transform:none;margin-top:10px}
 .hero .me{text-align:right}
 .hero .me a{text-decoration:none;font-size:18px}
+.hcta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hcta .btn{min-height:46px}
 .chip{display:inline-block;background:#fff;color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;margin-top:14px}
-@media(max-width:620px){.hero .me{text-align:left}.hero img{object-position:48% 30%}}
+@media(max-width:620px){.hero .me{text-align:left}.hero img{object-position:48% 30%}.hero .row>div{width:100%}.hcta{margin-top:16px}.hcta .btn{min-height:44px;padding:0 16px;font-size:15px}}
 </style>
 <header class="hero">
   <img src="img/hero.webp" alt="Vitor Savio em uma varanda de frente para o mar">
   <div class="row">
-    <h1>Midia kit<small>2026</small></h1>
+    <div><h1>Midia kit<small>2026</small></h1>
+      <div class="hcta"><a class="btn solid" id="heroTalk" href="#contato">Falar comigo</a><a class="btn" href="#numeros">Ver números</a></div></div>
     <div class="me"><h1>Vitor Savio</h1><a id="handle" href="https://www.instagram.com/viitorsavio/">@viitorsavio</a><br><span class="chip" id="heroChip" hidden></span></div>
   </div>
 </header>
@@ -221,7 +233,8 @@ blockquote{margin:0;background:var(--brn);border-radius:22px;padding:24px 28px;f
   <div class="ph"><img src="img/parcerias.webp" alt="Vitor sentado na cama olhando o celular" loading="lazy" style="object-position:30% 50%"></div>
   <div class="panel"><h2><span class="l" style="font-weight:300">Como podemos</span> <b>crescer juntos?</b></h2>
     <p>Ofereço um ecossistema completo de soluções de conteúdo para integrar sua marca de forma orgânica e poderosa à minha comunidade.</p>
-    <div class="fm" id="fm"></div></div>
+    <div class="fm" id="fm"></div>
+    <a class="btn solid" id="quoteBtn" href="#contato" style="align-self:flex-start;margin-top:24px">Pedir orçamento</a></div>
 </section>
 
 <style>
@@ -314,7 +327,13 @@ $('#mail').textContent = C.email || '';
 if (C.telefone) {
   const digits = String(C.telefone).replace(/\D/g, '');
   $('#tel').textContent = C.telefone; $('#tel').hidden = false;
-  $('#waBtn').href = 'https://wa.me/' + (digits.length <= 11 ? '55' + digits : digits); $('#waBtn').hidden = false;
+  const wa = 'https://wa.me/' + (digits.length <= 11 ? '55' + digits : digits);
+  const msg = t => wa + '?text=' + encodeURIComponent(t);
+  $('#waBtn').href = msg('Oi Vitor, vi seu media kit e quero conversar.'); $('#waBtn').hidden = false;
+  for (const [id, label, t] of [['#heroTalk', 'Falar no WhatsApp', 'Oi Vitor, vi seu media kit e quero conversar.'],
+                                ['#quoteBtn', 'Pedir orçamento no WhatsApp', 'Oi Vitor, vi seu media kit e quero falar sobre uma parceria.']]) {
+    const a = $(id); a.href = msg(t); a.textContent = label; a.target = '_blank'; a.rel = 'noopener';
+  }
 }
 $('#pdfBtn').hidden = !C.pdf; if (C.pdf) $('#pdfBtn').href = C.pdf;
 
@@ -332,7 +351,7 @@ function renderNumbers(live) {
   $('#per').textContent = N.periodo || '';
   const max = Math.max(...(N.porTipo || [[0, 1]]).map(x => x[1]));
   $('#types').innerHTML = (N.porTipo || []).map(([l, v]) => bar(l, v, max, ' mil views')).join('');
-  if (followers) { $('#heroChip').textContent = num(followers) + ' seguidores'; $('#heroChip').hidden = false; }
+  if (N.visualizacoes) { $('#heroChip').textContent = N.visualizacoes + ' visualizações em 90 dias'; $('#heroChip').hidden = false; }
 }
 renderNumbers(null);
 
