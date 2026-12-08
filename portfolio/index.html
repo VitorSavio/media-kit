@@ -35,6 +35,8 @@ p{margin:0 0 16px}
 a{color:inherit}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:#fff;color:var(--ink);padding:12px 18px;border-radius:999px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
 .btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;font:600 16px Lexend,system-ui,sans-serif;text-decoration:none;border:2px solid currentColor;background:none;color:inherit;cursor:pointer}
 .btn.solid{background:#fff;color:var(--ink);border-color:#fff}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(92vh,860px)}
@@ -50,6 +52,7 @@ a{color:inherit}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
 
 <style>
 .nav{position:fixed;top:0;left:0;right:0;z-index:30;padding:0 max(5vw,20px);color:#fff;transition:background .3s}
@@ -59,12 +62,15 @@ a{color:inherit}
 .nav a{text-decoration:none;font-weight:400;font-size:15px;padding:10px 0}
 .nav a:hover{color:var(--yel)}
 .links{display:flex;gap:26px}
-@media(max-width:760px){.nav .links{display:none}}
+.links a{flex:none}
+.links .ct-link{font-weight:600}
+@media(max-width:760px){.nav .wrap{gap:14px}.nav b{flex:none}.links{gap:18px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;
+  mask-image:linear-gradient(90deg,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:24px}
+  .links::-webkit-scrollbar{display:none}.nav a{font-size:14px;padding:12px 0}}
 </style>
 <nav class="nav" id="nav"><div class="wrap">
-  <b>Vitor Savio</b>
-  <span class="links"><a href="#sobre">Sobre</a><a href="#videos">Vídeos</a><a href="#numeros">Números</a><a href="#parcerias">Parcerias</a></span>
-  <a href="#contato" style="font-weight:600">Contato</a>
+  <b style="margin-right:auto">Vitor Savio</b>
+  <span class="links"><a href="#sobre">Sobre</a><a href="#videos">Vídeos</a><a href="#numeros">Números</a><a href="#parcerias">Parcerias</a><a class="ct-link" href="#contato">Contato</a></span>
 </div></nav>
 
 <style>
@@ -73,21 +79,22 @@ a{color:inherit}
 @keyframes settle{from{transform:scale(1.12)}to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0003 0,#0000 30%,#0000 55%,#0008 100%)}
 .hero .row{position:absolute;z-index:1;left:max(5vw,20px);right:max(5vw,20px);bottom:clamp(32px,7vh,80px);display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
-.hero h1{font-size:clamp(44px,7.5vw,104px);font-weight:400;line-height:.95}
-.hero h1 small{display:block;font-size:18px;font-weight:400;text-transform:none;margin-top:10px}
+.hero .big{margin:0;font-size:clamp(44px,7.5vw,104px);font-weight:400;line-height:.95;text-transform:uppercase;letter-spacing:-.01em}
+.hero .big small{display:block;font-size:18px;font-weight:400;text-transform:none;margin-top:10px}
 .hero .me{text-align:right}
-.hero .me a{text-decoration:none;font-size:18px}
+.hero .me a{text-decoration:none;font-size:18px;display:inline-flex;align-items:center;min-height:44px}
 .hcta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .hcta .btn{min-height:46px}
 .chip{display:inline-block;background:#fff;color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;margin-top:14px}
 @media(max-width:620px){.hero .me{text-align:left}.hero img{object-position:48% 30%}.hero .row>div{width:100%}.hcta{margin-top:16px}.hcta .btn{min-height:44px;padding:0 16px;font-size:15px}}
 </style>
+<main id="main" tabindex="-1">
 <header class="hero">
   <img src="img/hero.webp" alt="Vitor Savio em uma varanda de frente para o mar">
   <div class="row">
-    <div><h1>Midia kit<small>2026</small></h1>
+    <div><p class="big">Mídia kit<small>2026</small></p>
       <div class="hcta"><a class="btn solid" id="heroTalk" href="#contato">Falar comigo</a><a class="btn" href="#numeros">Ver números</a></div></div>
-    <div class="me"><h1>Vitor Savio</h1><a id="handle" href="https://www.instagram.com/viitorsavio/">@viitorsavio</a><br><span class="chip" id="heroChip" hidden></span></div>
+    <div class="me"><h1 class="big">Vitor Savio</h1><a id="handle" href="https://www.instagram.com/viitorsavio/">@viitorsavio</a><br><span class="chip" id="heroChip" hidden></span></div>
   </div>
 </header>
 
@@ -146,7 +153,11 @@ a{color:inherit}
 .tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #fff;background:none;color:#fff;font:600 15px Lexend,system-ui,sans-serif;cursor:pointer}
 .tabs button[aria-pressed=true]{background:#fff;color:var(--ink)}
 .strip{display:flex;gap:14px;width:max-content;animation:slide 60s linear infinite;margin:0 0 48px}
-.strip:hover{animation-play-state:paused}
+.strip:hover,.strip.paused{animation-play-state:paused}
+.strip .frame{cursor:default}
+.stripctl{display:flex;justify-content:flex-end;max-width:1240px;margin:-36px auto 20px;padding:0 max(5vw,20px)}
+.stripctl button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #ffffff66;background:none;color:#fff;font:600 14px Lexend,system-ui,sans-serif;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.stripctl{display:none}}
 @keyframes slide{to{transform:translateX(-50%)}}
 .strip .frame{width:150px}
 .frame{aspect-ratio:9/16;border-radius:16px;overflow:hidden;position:relative;display:block;width:100%;border:0;padding:0;background:#222;color:#fff;cursor:pointer;text-align:left;font:inherit}
@@ -173,6 +184,7 @@ a{color:inherit}
     </div>
   </div>
   <div class="strip" id="strip" aria-hidden="true"></div>
+  <div class="stripctl"><button id="stripBtn" aria-pressed="false">Pausar faixa</button></div>
   <div class="wrap">
     <div class="grid" id="grid"></div>
     <div class="more"><button class="btn" id="moreBtn" hidden>Mostrar mais vídeos</button></div>
@@ -181,15 +193,15 @@ a{color:inherit}
 </section>
 
 <style>
-.com .panel{background:var(--org);color:#fff}
+.com .panel{background:var(--org);color:#1c0f06}
 .com h2{color:var(--brn);margin-bottom:20px}
 .com .lead{font-weight:600;font-size:20px;line-height:1.35}
 .bars{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;margin:12px 0 24px;max-width:600px}
-.bars>div{background:#111;border-radius:6px;padding:16px}
+.bars>div{background:#111;color:#fff;border-radius:6px;padding:16px}
 .bars h3{font-size:13px;text-transform:none;font-weight:600;margin-bottom:10px}
 .bar{font-size:13px;margin-bottom:8px}.bar div{display:flex;justify-content:space-between}
 .bar i{display:block;height:6px;border-radius:9px;background:#333;margin-top:4px}.bar i b{display:block;height:100%;border-radius:9px;background:#e040c8}
-blockquote{margin:0;background:var(--brn);border-radius:22px;padding:24px 28px;font-size:19px;line-height:1.45}
+blockquote{margin:0;background:var(--brn);color:#fff;border-radius:22px;padding:24px 28px;font-size:19px;line-height:1.45}
 .com small{display:block;color:var(--brn);margin-top:10px;font-size:15px}
 @media(max-width:480px){.bars{grid-template-columns:1fr}}
 </style>
@@ -198,7 +210,7 @@ blockquote{margin:0;background:var(--brn);border-radius:22px;padding:24px 28px;f
     <p class="lead">Eu não falo para multidões, eu converso com o público certo.</p><p id="comTxt"></p>
     <div class="bars"><div><h3>Gênero</h3><div id="gen"></div></div><div><h3>Faixa etária</h3><div id="age"></div></div></div>
     <blockquote id="dep"></blockquote><small>Depoimento real de um seguidor</small></div>
-  <div class="ph"><img src="img/comunidade.webp" alt="Vitor de costas, falando ao telefone" loading="lazy" style="object-position:60% 30%"></div>
+  <div class="ph"><img src="img/comunidade.webp" alt="Vitor de costas diante de uma parede de escalada" loading="lazy" style="object-position:50% 55%"></div>
 </section>
 
 <style>
@@ -214,7 +226,7 @@ blockquote{margin:0;background:var(--brn);border-radius:22px;padding:24px 28px;f
 .clear b{font-size:22px;display:block}
 </style>
 <section class="split rev num" id="numeros">
-  <div class="ph"><img src="img/numeros.webp" alt="Vitor fazendo uma foto no espelho em um estúdio" loading="lazy"></div>
+  <div class="ph"><img src="img/numeros.webp" alt="Retrato de Vitor com jaqueta clara e óculos na cabeça" loading="lazy" style="object-position:45% 35%"></div>
   <div class="panel"><h2><span class="l">Meus</span> <b>números</b></h2><p class="per" id="per"></p>
     <div class="stats" id="stats"></div>
     <div class="types" id="types"></div>
@@ -245,7 +257,7 @@ blockquote{margin:0;background:var(--brn);border-radius:22px;padding:24px 28px;f
 .no{font-size:14px;color:#555;margin-top:18px}
 </style>
 <section class="split rev val">
-  <div class="ph"><img src="img/valores.webp" alt="Vitor sorrindo em uma selfie" loading="lazy"></div>
+  <div class="ph"><img src="img/valores.webp" alt="Vitor de roupa clara encostado em colunas de pedra" loading="lazy" style="object-position:45% 72%"></div>
   <div class="panel"><h2><span class="l" style="font-weight:300">O encontro</span> <b>de valores.</b></h2>
     <p>Busco parcerias com marcas que compartilham da minha visão de mundo e do meu compromisso com a autenticidade.</p>
     <p>Marcas que não vendem apenas produtos, mas que promovem um estilo de vida.</p>
@@ -272,6 +284,7 @@ footer{background:var(--blk);color:#9a9a9a;font-size:14px;padding:24px max(5vw,2
     <div class="acts"><button class="btn solid" id="copyMail">Copiar email</button><a class="btn" id="waBtn" target="_blank" rel="noopener" hidden>Chamar no WhatsApp</a><a class="btn" id="igLink" href="https://www.instagram.com/viitorsavio/" target="_blank" rel="noopener">@viitorsavio</a><a class="btn" id="pdfBtn" href="media-kit.pdf" target="_blank" rel="noopener">Media kit em PDF</a></div>
     <p id="copied" role="status" style="margin-top:12px;font-size:15px"></p></div>
 </section>
+</main>
 <footer id="foot">© 2026 Vitor Savio</footer>
 
 <style>
@@ -393,9 +406,29 @@ function openVideo(id) {
   $('#sheet').innerHTML = `<div class="frame">${media}</div><div class="info"><button class="x" id="closeM" aria-label="Fechar">×</button><p>${esc(m.caption || '')}</p>
     <div class="meta"><span>${esc(num(m.like_count || 0))} curtidas</span><span>${esc(num(m.comments_count || 0))} comentários</span><span>${esc(day(m.timestamp))}</span></div>
     <a class="btn" href="${esc(m.permalink)}" target="_blank" rel="noopener">Ver no Instagram</a></div>`;
+  opener = document.activeElement;
   $('#modal').classList.add('open'); $('#closeM').focus();
 }
-const closeVideo = () => $('#modal').classList.remove('open');
+let opener = null;
+const closeVideo = () => {
+  if (!$('#modal').classList.contains('open')) return;
+  $('#modal').classList.remove('open');
+  const v = $('#sheet video'); if (v) v.pause();
+  if (opener && document.contains(opener)) opener.focus();
+};
+$('#modal').addEventListener('keydown', e => {
+  if (e.key !== 'Tab') return;
+  const f = [...$('#sheet').querySelectorAll('button,a[href],video[controls]')];
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+$('#stripBtn').addEventListener('click', e => {
+  const on = $('#strip').classList.toggle('paused');
+  e.currentTarget.textContent = on ? 'Continuar faixa' : 'Pausar faixa';
+  e.currentTarget.setAttribute('aria-pressed', on);
+});
 
 document.querySelector('.tabs').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
